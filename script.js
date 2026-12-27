@@ -6,6 +6,8 @@
     }
   }
   renderIcons();
+  document.addEventListener("DOMContentLoaded", renderIcons);
+  window.addEventListener("load", renderIcons);
 
   // 1. LOADING SCREEN
   const loadingScreen = document.getElementById("loading-screen");

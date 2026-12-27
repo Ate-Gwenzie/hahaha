@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 </head>
 <body>
   <!-- Background floating stars & clouds -->
@@ -80,6 +80,8 @@
       <button id="open-envelope-btn" class="envelope-btn" type="button" aria-label="Tap the envelope to open invitation">
         <div class="envelope">
           <div class="envelope-back"></div>
+          <div class="envelope-ribbon-v" aria-hidden="true"></div>
+          <div class="envelope-ribbon-h" aria-hidden="true"></div>
           <div class="envelope-letter">
             <span class="letter-script">Thaddeus Jiam</span>
             <span class="letter-sub">Christening Celebration</span>
@@ -87,7 +89,7 @@
           <div class="envelope-pocket"></div>
           <div class="envelope-flap"></div>
           <div class="envelope-seal" aria-hidden="true">
-            <i data-lucide="heart" class="icon-seal"></i>
+            <span class="seal-monogram">TJ</span>
           </div>
         </div>
       </button>
@@ -126,11 +128,11 @@
           <i data-lucide="star" class="icon-accent"></i>
         </div>
         <div class="photo-frame scalloped hero-photo">
-          <div class="photo-placeholder baby-hero">
-            <i data-lucide="baby" class="placeholder-icon"></i>
-            <span class="placeholder-text">Thaddeus Jiam</span>
-            <small class="placeholder-hint">("chu-chu")</small>
-          </div>
+          <img
+            src="baby-photo.jpg"
+            alt="Thaddeus Jiam 'chu-chu' Mamaril"
+            class="hero-img"
+          />
           <span class="frame-badge"><i data-lucide="heart" class="icon-badge"></i></span>
         </div>
       </div>

@@ -296,25 +296,56 @@ body {
 .envelope-back {
   position: absolute;
   inset: 0;
-  background: linear-gradient(145deg, #f9f5ee, #e9f2fb);
-  border: 2px solid var(--gold);
+  background: linear-gradient(145deg, #f9f5ee, #e2eef9);
+  border: 2.5px solid var(--gold);
   border-radius: 14px;
+  z-index: 1;
+}
+
+.envelope-ribbon-v,
+.envelope-ribbon-h {
+  position: absolute;
+  background: linear-gradient(90deg, #98c0e4, #cfe4f7, #98c0e4);
+  z-index: 4;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+.envelope-ribbon-v {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 24px;
+  transform: translateX(-50%);
+  border-left: 1px solid rgba(198, 157, 87, 0.55);
+  border-right: 1px solid rgba(198, 157, 87, 0.55);
+}
+.envelope-ribbon-h {
+  left: 0;
+  right: 0;
+  top: 52%;
+  height: 22px;
+  transform: translateY(-50%);
+  background: linear-gradient(180deg, #98c0e4, #cfe4f7, #98c0e4);
+  border-top: 1px solid rgba(198, 157, 87, 0.55);
+  border-bottom: 1px solid rgba(198, 157, 87, 0.55);
 }
 
 .envelope-letter {
   position: absolute;
-  left: 12px;
-  right: 12px;
-  top: 14px;
-  bottom: 14px;
+  left: 18px;
+  right: 18px;
+  top: 22px;
+  bottom: 22px;
   background: var(--white);
-  border: 1px solid var(--gold-light);
+  border: 1.5px solid var(--gold-light);
   border-radius: 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
   z-index: 2;
 }
 .letter-script {
@@ -333,12 +364,11 @@ body {
 .envelope-pocket {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 48%, #d7e7f6 48%);
+  background: linear-gradient(180deg, #dceaf7 0%, #c9def2 100%);
   border-radius: 14px;
-  border-bottom: 2px solid var(--gold);
-  border-left: 2px solid var(--gold);
-  border-right: 2px solid var(--gold);
-  clip-path: polygon(0 38%, 50% 62%, 100% 38%, 100% 100%, 0 100%);
+  border-bottom: 2.5px solid var(--gold);
+  border-left: 2.5px solid var(--gold);
+  border-right: 2.5px solid var(--gold);
   z-index: 3;
 }
 
@@ -347,13 +377,14 @@ body {
   top: 0;
   left: 0;
   right: 0;
-  height: 58%;
-  background: linear-gradient(180deg, #cfe4f7 0%, #eaf3fc 100%);
+  height: 60%;
+  background: linear-gradient(180deg, #eef6fd 0%, #cfe4f7 100%);
   clip-path: polygon(0 0, 100% 0, 50% 100%);
-  border-top: 2px solid var(--gold);
+  border-top: 2.5px solid var(--gold);
+  filter: drop-shadow(0 4px 6px rgba(61, 109, 153, 0.18));
   transform-origin: top center;
   transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
-  z-index: 4;
+  z-index: 5;
 }
 
 .envelope-seal {
@@ -361,27 +392,35 @@ body {
   top: 52%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 62px;
-  height: 62px;
-  background: radial-gradient(circle, #f7e9c4 0%, #d8b572 100%);
-  border: 2px solid #b58d46;
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle at 30% 30%, #fbf0ce 0%, #d8b572 58%, #b58d46 100%);
+  border: 2.5px solid #9f7937;
   border-radius: 50%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  z-index: 5;
-  box-shadow: 0 6px 14px rgba(109, 79, 56, 0.25);
+  display: grid;
+  place-items: center;
+  z-index: 6;
+  box-shadow: 0 6px 16px rgba(109, 79, 56, 0.3), inset 0 0 0 3px rgba(255, 255, 255, 0.35);
   transition: opacity 0.35s ease, transform 0.35s ease;
 }
-.seal-bow { font-size: 0.9rem; line-height: 1; }
-.seal-bear { font-size: 1.35rem; line-height: 1; }
+.seal-monogram {
+  font-family: "Cinzel", serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #5c4022;
+  letter-spacing: 0.06em;
+}
 
+.envelope.open .envelope-ribbon-v,
+.envelope.open .envelope-ribbon-h {
+  opacity: 0;
+}
 .envelope.open .envelope-flap {
   transform: rotateX(180deg);
   z-index: 1;
 }
 .envelope.open .envelope-letter {
+  opacity: 1;
   transform: translateY(-76px);
 }
 .envelope.open .envelope-seal {
@@ -593,6 +632,16 @@ body {
   padding: 10px;
   background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--blue-soft));
   box-shadow: var(--shadow-soft);
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  border: 3px solid var(--white);
+  display: block;
 }
 
 .photo-placeholder {
