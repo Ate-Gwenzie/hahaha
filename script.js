@@ -145,14 +145,6 @@
     { month: "1 Month", icon: "baby", note: "Welcome to the world, Thaddeus Jiam!" },
     { month: "2 Months", icon: "cloud", note: "Tiny smiles and dreamy naps" },
     { month: "3 Months", icon: "heart", note: "Growing stronger every single day" },
-    { month: "4 Months", icon: "smile", note: "Big laughs and curious eyes" },
-    { month: "5 Months", icon: "star", note: "Bright little star shining sweet" },
-    { month: "6 Months", icon: "sun", note: "Halfway to a joyful year!" },
-    { month: "7 Months", icon: "music", note: "Giggles, babbles, and happy tunes" },
-    { month: "8 Months", icon: "sparkles", note: "Loving cuddles and blue skies" },
-    { month: "9 Months", icon: "compass", note: "Little explorer on the move" },
-    { month: "10 Months", icon: "award", note: "Spreading joy everywhere" },
-    { month: "11 Months", icon: "gift", note: "Almost one whole year of love" },
     { month: "Christening", icon: "cross", note: "Blessed day for chu-chu!" }
   ];
 
