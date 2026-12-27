@@ -38,6 +38,7 @@
   const envelopeEl = openBtn.querySelector(".envelope");
 
   openBtn.addEventListener("click", () => {
+    envelopeCover.classList.add("is-opening");
     envelopeEl.classList.add("open");
     launchConfetti(80);
 
@@ -47,7 +48,7 @@
       renderIcons();
       initScrollReveals();
       setTimeout(() => envelopeCover.classList.add("hidden"), 560);
-    }, 850);
+    }, 1050);
   });
 
   // 3. SOFT MUSIC-BOX LULLABY (Web Audio API)
