@@ -107,8 +107,8 @@
     }
   });
 
-  // 4. LIVE COUNTDOWN TIMER (January 27, 2027 - 10:00 AM)
-  const targetDate = new Date("2027-01-27T10:00:00+08:00").getTime();
+  // 4. LIVE COUNTDOWN TIMER (January 27, 2027 - 10:00 AM local time)
+  const targetDate = new Date(2027, 0, 27, 10, 0, 0).getTime();
   const daysEl = document.getElementById("days");
   const hoursEl = document.getElementById("hours");
   const minutesEl = document.getElementById("minutes");
