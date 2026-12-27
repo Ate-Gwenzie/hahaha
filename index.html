@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Reion Aeden • 1st Birthday &amp; Christening Invitation</title>
+  <meta name="description" content="You are warmly invited to celebrate the 1st Birthday and Christening of Reion Aeden. Tap the envelope to open your interactive invitation." />
+  <meta property="og:title" content="You are Invited! • Reion Aeden's 1st Birthday &amp; Christening" />
+  <meta property="og:description" content="A dreamy blue hot-air balloon &amp; teddy bear interactive digital invitation." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Background floating stars & clouds -->
+  <div class="ambient-sky" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="star star-1">✦</div>
+    <div class="star star-2">✧</div>
+    <div class="star star-3">✦</div>
+    <div class="star star-4">✧</div>
+    <div class="star star-5">✦</div>
+    <div class="star star-6">✧</div>
+  </div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- 1. LOADING SCREEN -->
+  <div id="loading-screen" class="loading-screen" aria-label="Loading invitation">
+    <div class="loader-content">
+      <div class="loader-balloon-wrap">
+        <svg class="loader-balloon" viewBox="0 0 120 160" width="96" height="128" fill="none">
+          <!-- Balloon envelope -->
+          <path d="M60 12C28 12 10 35 10 62C10 92 42 110 48 118H72C78 110 110 92 110 62C110 35 92 12 60 12Z" fill="#CFE4F7" stroke="#C69D57" stroke-width="2.5"/>
+          <path d="M60 12C43 12 33 35 33 62C33 92 50 110 54 118H66C70 110 87 92 87 62C87 35 77 12 60 12Z" fill="#F8F3E8" stroke="#C69D57" stroke-width="2"/>
+          <path d="M60 12V118" stroke="#9AC2E6" stroke-width="2"/>
+          <!-- Decorative ribbon -->
+          <path d="M22 72Q60 88 98 72" stroke="#C69D57" stroke-width="2.5" fill="none"/>
+          <circle cx="60" cy="80" r="5" fill="#E6C98F" stroke="#C69D57" stroke-width="1.5"/>
+          <!-- Ropes -->
+          <line x1="50" y1="118" x2="46" y2="132" stroke="#8C6D46" stroke-width="2"/>
+          <line x1="70" y1="118" x2="74" y2="132" stroke="#8C6D46" stroke-width="2"/>
+          <!-- Basket -->
+          <rect x="42" y="132" width="36" height="20" rx="5" fill="#D4B07A" stroke="#8C6D46" stroke-width="2"/>
+          <line x1="42" y1="142" x2="78" y2="142" stroke="#8C6D46" stroke-width="1.5"/>
+          <!-- Mini bear ears & head peeking out -->
+          <circle cx="53" cy="127" r="4" fill="#B8875A"/>
+          <circle cx="67" cy="127" r="4" fill="#B8875A"/>
+          <circle cx="60" cy="130" r="8" fill="#C9996B"/>
+          <circle cx="57" cy="129" r="1.2" fill="#3B2B20"/>
+          <circle cx="63" cy="129" r="1.2" fill="#3B2B20"/>
+          <ellipse cx="60" cy="132.5" rx="2.5" ry="1.8" fill="#F4E2CC"/>
+          <circle cx="60" cy="131.8" r="1" fill="#3B2B20"/>
+        </svg>
+      </div>
+      <p class="loader-title">Preparing Your Invitation</p>
+      <div class="loader-bar-track">
+        <div id="loader-bar" class="loader-bar-fill"></div>
+      </div>
+      <p id="loader-percent" class="loader-percent">0%</p>
+    </div>
+  </div>
+
+  <!-- 2. INTERACTIVE ENVELOPE COVER -->
+  <section id="envelope-cover" class="envelope-cover hidden" aria-label="Invitation Envelope">
+    <div class="cover-decor top-left">🎈</div>
+    <div class="cover-decor top-right">🧸</div>
+    <div class="cover-inner">
+      <p class="cover-kicker">A Special Celebration</p>
+      <h1 class="cover-title">You are Invited!</h1>
+
+      <button id="open-envelope-btn" class="envelope-btn" type="button" aria-label="Tap the envelope to open invitation">
+        <div class="envelope">
+          <div class="envelope-back"></div>
+          <div class="envelope-letter">
+            <span class="letter-script">Reion Aeden</span>
+            <span class="letter-sub">1st Birthday &amp; Christening</span>
+          </div>
+          <div class="envelope-pocket"></div>
+          <div class="envelope-flap"></div>
+          <div class="envelope-seal" aria-hidden="true">
+            <span class="seal-bow">🎀</span>
+            <span class="seal-bear">🧸</span>
+          </div>
+        </div>
+      </button>
+
+      <p class="cover-hint">Tap the envelope to open</p>
+      <div class="cover-sparkles" aria-hidden="true">✦ &nbsp; ✧ &nbsp; ✦</div>
+    </div>
+  </section>
+
+  <!-- 3. MAIN INVITATION SHELL -->
+  <main id="invitation-main" class="invitation-shell hidden">
+    <!-- Floating Music Button -->
+    <button id="music-toggle" class="music-fab" type="button" aria-label="Toggle background music" aria-pressed="false">
+      <span class="music-icon" aria-hidden="true">♪</span>
+      <span class="music-label">Tap to Play</span>
+    </button>
+
+    <!-- HERO SECTION -->
+    <section class="section hero-section reveal">
+      <div class="ribbon-arch" aria-hidden="true">🎀</div>
+      <p class="section-eyebrow">Join Us to Celebrate</p>
+      <h2 class="hero-name">Reion Aeden</h2>
+      <p class="hero-subtitle">1st Birthday <span class="amp">&amp;</span> Christening</p>
+
+      <div class="hero-frame-wrap">
+        <div class="hero-balloon left" aria-hidden="true">🎈</div>
+        <div class="hero-balloon right" aria-hidden="true">🎈</div>
+        <div class="photo-frame scalloped hero-photo">
+          <div class="photo-placeholder baby-hero">
+            <span class="placeholder-emoji">👶</span>
+            <span class="placeholder-text">Add Baby's Photo</span>
+            <small class="placeholder-hint">(hero-photo.jpg)</small>
+          </div>
+          <span class="frame-badge">1</span>
+        </div>
+        <div class="hero-bear" aria-hidden="true">🧸</div>
+      </div>
+
+      <div class="date-banner">
+        <span class="date-side">Saturday</span>
+        <span class="date-day">24</span>
+        <span class="date-side">October</span>
+      </div>
+      <p class="date-year">2026</p>
+
+      <a href="#countdown" class="scroll-cue" aria-label="Scroll down to countdown">
+        <span>↓</span>
+      </a>
+    </section>
+
+    <!-- COUNTDOWN & WELCOME SECTION -->
+    <section id="countdown" class="section countdown-section reveal">
+      <p class="section-eyebrow">A Day of Love and Blessing</p>
+      <div class="countdown-grid" role="timer" aria-live="off">
+        <div class="count-box">
+          <span id="days" class="count-num">00</span>
+          <span class="count-label">Days</span>
+        </div>
+        <div class="count-sep">:</div>
+        <div class="count-box">
+          <span id="hours" class="count-num">00</span>
+          <span class="count-label">Hours</span>
+        </div>
+        <div class="count-sep">:</div>
+        <div class="count-box">
+          <span id="minutes" class="count-num">00</span>
+          <span class="count-label">Minutes</span>
+        </div>
+        <div class="count-sep">:</div>
+        <div class="count-box">
+          <span id="seconds" class="count-num">00</span>
+          <span class="count-label">Seconds</span>
+        </div>
+      </div>
+
+      <div class="welcome-card">
+        <div class="welcome-bear" aria-hidden="true">🧸</div>
+        <div class="welcome-note">
+          <p>Welcome to my <strong>1st Birthday &amp; Christening!</strong></p>
+          <p>Join us as I celebrate my first year of life and receive God's blessings on my special day!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MONTHLY MILESTONES SECTION -->
+    <section id="milestones" class="section milestones-section reveal">
+      <h2 class="script-heading">My Monthly<br />Milestones</h2>
+      <p class="section-caption">Tap any month to zoom in and view closely ✨</p>
+
+      <div id="milestones-grid" class="milestones-grid">
+        <!-- Populated dynamically by script.js for clean maintainability -->
+      </div>
+    </section>
+
+    <!-- LOCATION GUIDE SECTION -->
+    <section id="locations" class="section location-section reveal">
+      <h2 class="caps-heading">Location Guide</h2>
+
+      <!-- Ceremony -->
+      <article class="location-card">
+        <div class="location-visual ceremony-visual">
+          <span class="loc-emoji">⛪</span>
+          <span class="loc-visual-label">Ceremony Venue</span>
+        </div>
+        <div class="location-details">
+          <p class="loc-type">Ceremony</p>
+          <p class="loc-time">08:00 AM • October 24, 2026 (Saturday)</p>
+          <h3 class="loc-name">Diocesan Shrine of St. Augustine &amp; Parish of the Holy Cross</h3>
+          <a
+            class="btn-gold"
+            href="https://www.google.com/maps/search/?api=1&query=Diocesan+Shrine+of+Saint+Augustine+and+Parish+of+the+Holy+Cross+Tanza"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            📍 View Location
+          </a>
+        </div>
+      </article>
+
+      <!-- Cute Path Divider -->
+      <div class="route-divider" aria-hidden="true">
+        <span class="route-dots">• • • • •</span>
+        <span class="route-car">🚙</span>
+        <span class="route-dots">• • • • •</span>
+      </div>
+
+      <!-- Reception Venue -->
+      <article class="location-card reverse">
+        <div class="location-details">
+          <p class="loc-type">Reception Venue</p>
+          <p class="loc-time">10:00 AM</p>
+          <h3 class="loc-name">Calle Real Restaurant</h3>
+          <p class="loc-note">
+            Kindly arrive at the reception venue on time, as we accommodate seating on a first-come, first-served basis.
+          </p>
+          <a
+            class="btn-gold"
+            href="https://www.google.com/maps/search/?api=1&query=Calle+Real+Restaurant"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            📍 View Location
+          </a>
+        </div>
+        <div class="location-visual venue-visual">
+          <span class="loc-emoji">🎉</span>
+          <span class="loc-visual-label">Reception Hall</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- DRESS CODE SECTION -->
+    <section id="dress-code" class="section dress-section reveal">
+      <h2 class="caps-heading">Dress Code</h2>
+
+      <div class="dress-group">
+        <h3 class="dress-role">Godparents</h3>
+        <div class="swatch-row">
+          <span class="swatch" style="--c: #FFFFFF" title="White"></span>
+          <span class="swatch" style="--c: #D4E6F6" title="Baby Blue"></span>
+          <span class="swatch" style="--c: #8CB6DE" title="Sky Blue"></span>
+          <span class="swatch" style="--c: #5B8BB8" title="Dusty Blue"></span>
+        </div>
+        <p class="dress-desc">Kindly wear semi-formal attire in <strong>white or blue</strong>. Thank you for being part of this special celebration!</p>
+      </div>
+
+      <div class="dress-divider" aria-hidden="true">✦</div>
+
+      <div class="dress-group">
+        <h3 class="dress-role">Guests</h3>
+        <div class="swatch-row">
+          <span class="swatch" style="--c: #F7D9E3" title="Blush"></span>
+          <span class="swatch" style="--c: #FCECC9" title="Butter Yellow"></span>
+          <span class="swatch" style="--c: #E3D9F4" title="Soft Lavender"></span>
+          <span class="swatch" style="--c: #D6F0E0" title="Mint"></span>
+          <span class="swatch" style="--c: #CFE4F7" title="Pastel Blue"></span>
+        </div>
+        <p class="dress-desc">Guests may wear any decent and appropriate attire in soft pastel tones.</p>
+      </div>
+    </section>
+
+    <!-- GIFT GUIDE SECTION -->
+    <section id="gift-guide" class="section gift-section reveal">
+      <h2 class="caps-heading">Gift Guide</h2>
+      <div class="gift-card">
+        <div class="gift-bear" aria-hidden="true">🧸</div>
+        <p class="gift-message">
+          Your presence is the most cherished gift. For those who wish to offer a gift,
+          monetary contributions would be sincerely appreciated. Thank you for your generosity and kind wishes.
+        </p>
+        <div class="gift-actions">
+          <button type="button" class="btn-outline copy-btn" data-copy="09XX-XXX-XXXX" data-label="GCash number">
+            Copy GCash Number
+          </button>
+          <button type="button" class="btn-outline copy-btn" data-copy="XXXX-XXXX-XXXX" data-label="Bank account">
+            Copy Bank Account
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RSVP SECTION -->
+    <section id="rsvp" class="section rsvp-section reveal">
+      <p class="rsvp-deadline">RSVP by October 18, 2026</p>
+      <p class="rsvp-sub">Please confirm your attendance on or before the deadline.</p>
+
+      <div class="rsvp-card">
+        <h2 class="caps-heading small">RSVP</h2>
+
+        <!-- Netlify Forms Ready -->
+        <form
+          id="rsvp-form"
+          name="rsvp"
+          method="POST"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+        >
+          <input type="hidden" name="form-name" value="rsvp" />
+          <p class="sr-only">
+            <label>Don't fill this out: <input name="bot-field" /></label>
+          </p>
+
+          <div class="form-group">
+            <label for="guest-name">Your Name</label>
+            <input
+              id="guest-name"
+              name="name"
+              type="text"
+              placeholder="Enter your full name"
+              required
+              autocomplete="name"
+            />
+          </div>
+
+          <fieldset class="form-group">
+            <legend>Are you coming?</legend>
+            <div class="attendance-options">
+              <label class="choice-pill">
+                <input type="radio" name="attendance" value="Attending" required />
+                <span>Absolutely, I wouldn't miss it! 💙</span>
+              </label>
+              <label class="choice-pill">
+                <input type="radio" name="attendance" value="Not Attending" />
+                <span>Can't make it this time 🤍</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div id="guest-count-group" class="form-group">
+            <label for="guest-count">Number of Guests</label>
+            <select id="guest-count" name="guests">
+              <option value="1">1 Guest</option>
+              <option value="2">2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+              <option value="5+">5+ Guests</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="guest-message">Wish or Note (Optional)</label>
+            <textarea
+              id="guest-message"
+              name="message"
+              rows="2"
+              placeholder="Leave a sweet birthday wish for Reion Aeden..."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn-gold full-width">
+            RSVP Now ✨
+          </button>
+        </form>
+
+        <div id="rsvp-success" class="rsvp-success hidden" role="status">
+          <div class="success-icon">🎉</div>
+          <h3>Thank You!</h3>
+          <p id="rsvp-success-text">Your response has been saved.</p>
+          <button id="rsvp-edit-btn" type="button" class="btn-outline">Update Response</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="invitation-footer">
+      <p>Made with 💙 for <strong>Reion Aeden</strong></p>
+      <p class="footer-date">October 24, 2026</p>
+    </footer>
+  </main>
+
+  <!-- LIGHTBOX MODAL FOR MILESTONES -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Milestone Photo Viewer">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close viewer">&times;</button>
+    <button id="lightbox-prev" class="lightbox-nav prev" type="button" aria-label="Previous month">&#8249;</button>
+    <div class="lightbox-content">
+      <div id="lightbox-media" class="lightbox-media"></div>
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+    <button id="lightbox-next" class="lightbox-nav next" type="button" aria-label="Next month">&#8250;</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
