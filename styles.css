@@ -334,15 +334,16 @@ body {
   position: absolute;
   left: 18px;
   right: 18px;
-  top: 22px;
-  bottom: 22px;
+  top: 20px;
+  bottom: 20px;
   background: var(--white);
   border: 1.5px solid var(--gold-light);
   border-radius: 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
+  padding-top: 24px;
   opacity: 0;
   transform: translateY(10px);
   transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
@@ -421,7 +422,7 @@ body {
 }
 .envelope.open .envelope-letter {
   opacity: 1;
-  transform: translateY(-58px);
+  transform: translateY(-98px);
 }
 .envelope-cover.is-opening .cover-kicker,
 .envelope-cover.is-opening .cover-title,
