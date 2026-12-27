@@ -48,7 +48,7 @@
       renderIcons();
       initScrollReveals();
       setTimeout(() => envelopeCover.classList.add("hidden"), 560);
-    }, 1050);
+    }, 1700);
   });
 
   // 3. SOFT MUSIC-BOX LULLABY (Web Audio API)
