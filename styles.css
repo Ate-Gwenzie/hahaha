@@ -772,13 +772,20 @@ body {
   font-family: inherit;
 }
 .milestone-card::before {
-  content: "🎀";
+  content: "✦";
   position: absolute;
   top: -10px;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 0.95rem;
-  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.12));
+  font-size: 0.85rem;
+  color: var(--gold);
+  background: var(--white);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-light);
+  display: grid;
+  place-items: center;
 }
 .milestone-card:hover {
   transform: translateY(-4px) scale(1.02);
@@ -1182,4 +1189,60 @@ textarea:focus {
   .count-num { font-size: 1.35rem; }
   .milestones-grid { gap: 8px; }
   .milestone-circle { width: 58px; height: 58px; }
+}
+
+/* LUCIDE ICON STYLING */
+.icon-decor { width: 34px; height: 34px; color: var(--gold); stroke-width: 1.7; }
+.icon-cross { width: 34px; height: 34px; color: var(--gold-dark); stroke-width: 2.2; }
+.icon-seal { width: 26px; height: 26px; color: var(--brown); stroke-width: 2; fill: rgba(109, 79, 56, 0.15); }
+.icon-accent { width: 26px; height: 26px; color: var(--gold); stroke-width: 1.9; }
+.icon-badge { width: 20px; height: 20px; color: var(--gold-dark); fill: rgba(198, 157, 87, 0.25); }
+.placeholder-icon { width: 56px; height: 56px; color: var(--blue-deep); stroke-width: 1.6; }
+.icon-lg { width: 40px; height: 40px; color: var(--gold-dark); stroke-width: 1.7; }
+.icon-sm { width: 16px; height: 16px; stroke-width: 2.2; }
+.icon-xs { width: 15px; height: 15px; stroke-width: 2.2; flex-shrink: 0; }
+.icon-tiny { width: 14px; height: 14px; color: var(--gold); display: inline-block; margin: 0 4px; }
+.loc-icon { width: 42px; height: 42px; color: var(--blue-deep); stroke-width: 1.7; }
+.route-car-icon { width: 24px; height: 24px; color: var(--blue-deep); stroke-width: 2; }
+.milestone-icon { width: 30px; height: 30px; color: var(--blue-deep); stroke-width: 1.8; }
+.lightbox-icon { width: 76px; height: 76px; color: var(--blue-deep); stroke-width: 1.6; }
+
+.baby-full-name {
+  font-family: "Great Vibes", cursive;
+  font-size: 1.95rem;
+  color: var(--blue-deep);
+  margin-top: 2px;
+  line-height: 1.2;
+}
+.baby-birth-note {
+  font-family: "Cinzel", serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  color: var(--gold-dark);
+  margin-bottom: 10px;
+}
+.welcome-icon-wrap,
+.gift-icon-wrap {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 8px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #e5f1fc, #fff6de);
+  border: 1.5px solid var(--gold-light);
+}
+.success-icon {
+  display: grid;
+  place-items: center;
+  margin-bottom: 8px;
+}
+.btn-outline {
+  gap: 6px;
+}
+.cover-sparkles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
 }

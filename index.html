@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Reion Aeden • 1st Birthday &amp; Christening Invitation</title>
-  <meta name="description" content="You are warmly invited to celebrate the 1st Birthday and Christening of Reion Aeden. Tap the envelope to open your interactive invitation." />
-  <meta property="og:title" content="You are Invited! • Reion Aeden's 1st Birthday &amp; Christening" />
-  <meta property="og:description" content="A dreamy blue hot-air balloon &amp; teddy bear interactive digital invitation." />
+  <title>Thaddeus Jiam "chu-chu" Mamaril • Christening Invitation</title>
+  <meta name="description" content="Please join us for the Christening of our precious little boy, Thaddeus Jiam 'chu-chu' Mamaril. Tap the envelope to open your interactive invitation." />
+  <meta property="og:title" content="You are Invited! • Thaddeus Jiam 'chu-chu' Mamaril's Christening" />
+  <meta property="og:description" content="A dreamy blue watercolor interactive digital christening invitation." />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
 </head>
 <body>
   <!-- Background floating stars & clouds -->
@@ -38,20 +39,15 @@
     <div class="loader-content">
       <div class="loader-balloon-wrap">
         <svg class="loader-balloon" viewBox="0 0 120 160" width="96" height="128" fill="none">
-          <!-- Balloon envelope -->
           <path d="M60 12C28 12 10 35 10 62C10 92 42 110 48 118H72C78 110 110 92 110 62C110 35 92 12 60 12Z" fill="#CFE4F7" stroke="#C69D57" stroke-width="2.5"/>
           <path d="M60 12C43 12 33 35 33 62C33 92 50 110 54 118H66C70 110 87 92 87 62C87 35 77 12 60 12Z" fill="#F8F3E8" stroke="#C69D57" stroke-width="2"/>
           <path d="M60 12V118" stroke="#9AC2E6" stroke-width="2"/>
-          <!-- Decorative ribbon -->
           <path d="M22 72Q60 88 98 72" stroke="#C69D57" stroke-width="2.5" fill="none"/>
           <circle cx="60" cy="80" r="5" fill="#E6C98F" stroke="#C69D57" stroke-width="1.5"/>
-          <!-- Ropes -->
           <line x1="50" y1="118" x2="46" y2="132" stroke="#8C6D46" stroke-width="2"/>
           <line x1="70" y1="118" x2="74" y2="132" stroke="#8C6D46" stroke-width="2"/>
-          <!-- Basket -->
           <rect x="42" y="132" width="36" height="20" rx="5" fill="#D4B07A" stroke="#8C6D46" stroke-width="2"/>
           <line x1="42" y1="142" x2="78" y2="142" stroke="#8C6D46" stroke-width="1.5"/>
-          <!-- Mini bear ears & head peeking out -->
           <circle cx="53" cy="127" r="4" fill="#B8875A"/>
           <circle cx="67" cy="127" r="4" fill="#B8875A"/>
           <circle cx="60" cy="130" r="8" fill="#C9996B"/>
@@ -71,30 +67,37 @@
 
   <!-- 2. INTERACTIVE ENVELOPE COVER -->
   <section id="envelope-cover" class="envelope-cover hidden" aria-label="Invitation Envelope">
-    <div class="cover-decor top-left">🎈</div>
-    <div class="cover-decor top-right">🧸</div>
+    <div class="cover-decor top-left" aria-hidden="true">
+      <i data-lucide="sparkles" class="icon-decor"></i>
+    </div>
+    <div class="cover-decor top-right" aria-hidden="true">
+      <i data-lucide="cross" class="icon-decor"></i>
+    </div>
     <div class="cover-inner">
-      <p class="cover-kicker">A Special Celebration</p>
+      <p class="cover-kicker">A Special Blessing</p>
       <h1 class="cover-title">You are Invited!</h1>
 
       <button id="open-envelope-btn" class="envelope-btn" type="button" aria-label="Tap the envelope to open invitation">
         <div class="envelope">
           <div class="envelope-back"></div>
           <div class="envelope-letter">
-            <span class="letter-script">Reion Aeden</span>
-            <span class="letter-sub">1st Birthday &amp; Christening</span>
+            <span class="letter-script">Thaddeus Jiam</span>
+            <span class="letter-sub">Christening Celebration</span>
           </div>
           <div class="envelope-pocket"></div>
           <div class="envelope-flap"></div>
           <div class="envelope-seal" aria-hidden="true">
-            <span class="seal-bow">🎀</span>
-            <span class="seal-bear">🧸</span>
+            <i data-lucide="heart" class="icon-seal"></i>
           </div>
         </div>
       </button>
 
       <p class="cover-hint">Tap the envelope to open</p>
-      <div class="cover-sparkles" aria-hidden="true">✦ &nbsp; ✧ &nbsp; ✦</div>
+      <div class="cover-sparkles" aria-hidden="true">
+        <i data-lucide="star" class="icon-tiny"></i>
+        <i data-lucide="sparkles" class="icon-tiny"></i>
+        <i data-lucide="star" class="icon-tiny"></i>
+      </div>
     </div>
   </section>
 
@@ -102,40 +105,48 @@
   <main id="invitation-main" class="invitation-shell hidden">
     <!-- Floating Music Button -->
     <button id="music-toggle" class="music-fab" type="button" aria-label="Toggle background music" aria-pressed="false">
-      <span class="music-icon" aria-hidden="true">♪</span>
+      <i data-lucide="music" class="music-icon icon-sm" aria-hidden="true"></i>
       <span class="music-label">Tap to Play</span>
     </button>
 
     <!-- HERO SECTION -->
     <section class="section hero-section reveal">
-      <div class="ribbon-arch" aria-hidden="true">🎀</div>
-      <p class="section-eyebrow">Join Us to Celebrate</p>
-      <h2 class="hero-name">Reion Aeden</h2>
-      <p class="hero-subtitle">1st Birthday <span class="amp">&amp;</span> Christening</p>
+      <div class="ribbon-arch" aria-hidden="true">
+        <i data-lucide="cross" class="icon-cross"></i>
+      </div>
+      <p class="section-eyebrow">Please Join Us for the</p>
+      <h2 class="hero-name">Christening</h2>
+      <p class="hero-subtitle">of our precious little boy</p>
 
       <div class="hero-frame-wrap">
-        <div class="hero-balloon left" aria-hidden="true">🎈</div>
-        <div class="hero-balloon right" aria-hidden="true">🎈</div>
+        <div class="hero-balloon left" aria-hidden="true">
+          <i data-lucide="sparkles" class="icon-accent"></i>
+        </div>
+        <div class="hero-balloon right" aria-hidden="true">
+          <i data-lucide="star" class="icon-accent"></i>
+        </div>
         <div class="photo-frame scalloped hero-photo">
           <div class="photo-placeholder baby-hero">
-            <span class="placeholder-emoji">👶</span>
-            <span class="placeholder-text">Add Baby's Photo</span>
-            <small class="placeholder-hint">(hero-photo.jpg)</small>
+            <i data-lucide="baby" class="placeholder-icon"></i>
+            <span class="placeholder-text">Thaddeus Jiam</span>
+            <small class="placeholder-hint">("chu-chu")</small>
           </div>
-          <span class="frame-badge">1</span>
+          <span class="frame-badge"><i data-lucide="heart" class="icon-badge"></i></span>
         </div>
-        <div class="hero-bear" aria-hidden="true">🧸</div>
       </div>
+
+      <h3 class="baby-full-name">Thaddeus Jiam &ldquo;chu-chu&rdquo; Mamaril</h3>
+      <p class="baby-birth-note">January 08, 2027</p>
 
       <div class="date-banner">
-        <span class="date-side">Saturday</span>
-        <span class="date-day">24</span>
-        <span class="date-side">October</span>
+        <span class="date-side">Friday</span>
+        <span class="date-day">27</span>
+        <span class="date-side">January</span>
       </div>
-      <p class="date-year">2026</p>
+      <p class="date-year">2027 &bull; 10:00 AM</p>
 
       <a href="#countdown" class="scroll-cue" aria-label="Scroll down to countdown">
-        <span>↓</span>
+        <i data-lucide="chevron-down" class="icon-sm"></i>
       </a>
     </section>
 
@@ -165,21 +176,23 @@
       </div>
 
       <div class="welcome-card">
-        <div class="welcome-bear" aria-hidden="true">🧸</div>
+        <div class="welcome-icon-wrap" aria-hidden="true">
+          <i data-lucide="heart-handshake" class="icon-lg"></i>
+        </div>
         <div class="welcome-note">
-          <p>Welcome to my <strong>1st Birthday &amp; Christening!</strong></p>
-          <p>Join us as I celebrate my first year of life and receive God's blessings on my special day!</p>
+          <p>Welcome to the Christening of <strong>Thaddeus Jiam &ldquo;chu-chu&rdquo; Mamaril!</strong></p>
+          <p>Join us as we celebrate this blessed milestone and surround our precious little boy with love, prayers, and joy.</p>
         </div>
       </div>
     </section>
 
     <!-- MONTHLY MILESTONES SECTION -->
     <section id="milestones" class="section milestones-section reveal">
-      <h2 class="script-heading">My Monthly<br />Milestones</h2>
-      <p class="section-caption">Tap any month to zoom in and view closely ✨</p>
+      <h2 class="script-heading">Precious<br />Moments</h2>
+      <p class="section-caption">Tap any moment to zoom in and view closely</p>
 
       <div id="milestones-grid" class="milestones-grid">
-        <!-- Populated dynamically by script.js for clean maintainability -->
+        <!-- Populated dynamically by script.js -->
       </div>
     </section>
 
@@ -187,54 +200,56 @@
     <section id="locations" class="section location-section reveal">
       <h2 class="caps-heading">Location Guide</h2>
 
-      <!-- Ceremony -->
+      <!-- Ceremony / Church -->
       <article class="location-card">
         <div class="location-visual ceremony-visual">
-          <span class="loc-emoji">⛪</span>
-          <span class="loc-visual-label">Ceremony Venue</span>
+          <i data-lucide="church" class="loc-icon"></i>
+          <span class="loc-visual-label">Church Ceremony</span>
         </div>
         <div class="location-details">
-          <p class="loc-type">Ceremony</p>
-          <p class="loc-time">08:00 AM • October 24, 2026 (Saturday)</p>
-          <h3 class="loc-name">Diocesan Shrine of St. Augustine &amp; Parish of the Holy Cross</h3>
+          <p class="loc-type">Church</p>
+          <p class="loc-time">10:00 AM &bull; January 27, 2027</p>
+          <h3 class="loc-name">Claret Parish Church</h3>
           <a
             class="btn-gold"
-            href="https://www.google.com/maps/search/?api=1&query=Diocesan+Shrine+of+Saint+Augustine+and+Parish+of+the+Holy+Cross+Tanza"
+            href="https://www.google.com/maps/search/?api=1&query=Claret+Parish+Church+Zamboanga+City"
             target="_blank"
             rel="noopener noreferrer"
           >
-            📍 View Location
+            <i data-lucide="map-pin" class="icon-sm"></i>
+            <span>View Location</span>
           </a>
         </div>
       </article>
 
-      <!-- Cute Path Divider -->
+      <!-- Route Divider -->
       <div class="route-divider" aria-hidden="true">
-        <span class="route-dots">• • • • •</span>
-        <span class="route-car">🚙</span>
-        <span class="route-dots">• • • • •</span>
+        <span class="route-dots">&bull; &bull; &bull; &bull; &bull;</span>
+        <i data-lucide="car" class="route-car-icon"></i>
+        <span class="route-dots">&bull; &bull; &bull; &bull; &bull;</span>
       </div>
 
       <!-- Reception Venue -->
       <article class="location-card reverse">
         <div class="location-details">
           <p class="loc-type">Reception Venue</p>
-          <p class="loc-time">10:00 AM</p>
-          <h3 class="loc-name">Calle Real Restaurant</h3>
+          <p class="loc-time">Following the Ceremony</p>
+          <h3 class="loc-name">WINN Hotel, Canelar, Zamboanga City</h3>
           <p class="loc-note">
-            Kindly arrive at the reception venue on time, as we accommodate seating on a first-come, first-served basis.
+            Kindly arrive at the venue on time, as we accommodate seating on a first-come, first-served basis.
           </p>
           <a
             class="btn-gold"
-            href="https://www.google.com/maps/search/?api=1&query=Calle+Real+Restaurant"
+            href="https://www.google.com/maps/search/?api=1&query=WINN+Hotel+Canelar+Zamboanga+City"
             target="_blank"
             rel="noopener noreferrer"
           >
-            📍 View Location
+            <i data-lucide="map-pin" class="icon-sm"></i>
+            <span>View Location</span>
           </a>
         </div>
         <div class="location-visual venue-visual">
-          <span class="loc-emoji">🎉</span>
+          <i data-lucide="utensils" class="loc-icon"></i>
           <span class="loc-visual-label">Reception Hall</span>
         </div>
       </article>
@@ -255,7 +270,9 @@
         <p class="dress-desc">Kindly wear semi-formal attire in <strong>white or blue</strong>. Thank you for being part of this special celebration!</p>
       </div>
 
-      <div class="dress-divider" aria-hidden="true">✦</div>
+      <div class="dress-divider" aria-hidden="true">
+        <i data-lucide="sparkles" class="icon-sm"></i>
+      </div>
 
       <div class="dress-group">
         <h3 class="dress-role">Guests</h3>
@@ -274,17 +291,21 @@
     <section id="gift-guide" class="section gift-section reveal">
       <h2 class="caps-heading">Gift Guide</h2>
       <div class="gift-card">
-        <div class="gift-bear" aria-hidden="true">🧸</div>
+        <div class="gift-icon-wrap" aria-hidden="true">
+          <i data-lucide="gift" class="icon-lg"></i>
+        </div>
         <p class="gift-message">
-          Your presence is the most cherished gift. For those who wish to offer a gift,
+          Your presence and prayers are the most cherished gifts. For those who wish to offer a gift,
           monetary contributions would be sincerely appreciated. Thank you for your generosity and kind wishes.
         </p>
         <div class="gift-actions">
           <button type="button" class="btn-outline copy-btn" data-copy="09XX-XXX-XXXX" data-label="GCash number">
-            Copy GCash Number
+            <i data-lucide="copy" class="icon-xs"></i>
+            <span>Copy GCash Number</span>
           </button>
           <button type="button" class="btn-outline copy-btn" data-copy="XXXX-XXXX-XXXX" data-label="Bank account">
-            Copy Bank Account
+            <i data-lucide="copy" class="icon-xs"></i>
+            <span>Copy Bank Account</span>
           </button>
         </div>
       </div>
@@ -292,13 +313,12 @@
 
     <!-- RSVP SECTION -->
     <section id="rsvp" class="section rsvp-section reveal">
-      <p class="rsvp-deadline">RSVP by October 18, 2026</p>
+      <p class="rsvp-deadline">RSVP by January 20, 2027</p>
       <p class="rsvp-sub">Please confirm your attendance on or before the deadline.</p>
 
       <div class="rsvp-card">
         <h2 class="caps-heading small">RSVP</h2>
 
-        <!-- Netlify Forms Ready -->
         <form
           id="rsvp-form"
           name="rsvp"
@@ -328,11 +348,13 @@
             <div class="attendance-options">
               <label class="choice-pill">
                 <input type="radio" name="attendance" value="Attending" required />
-                <span>Absolutely, I wouldn't miss it! 💙</span>
+                <i data-lucide="check-circle-2" class="icon-xs"></i>
+                <span>Absolutely, I wouldn't miss it!</span>
               </label>
               <label class="choice-pill">
                 <input type="radio" name="attendance" value="Not Attending" />
-                <span>Can't make it this time 🤍</span>
+                <i data-lucide="x-circle" class="icon-xs"></i>
+                <span>Can't make it this time</span>
               </label>
             </div>
           </fieldset>
@@ -349,22 +371,25 @@
           </div>
 
           <div class="form-group">
-            <label for="guest-message">Wish or Note (Optional)</label>
+            <label for="guest-message">Wish or Blessing (Optional)</label>
             <textarea
               id="guest-message"
               name="message"
               rows="2"
-              placeholder="Leave a sweet birthday wish for Reion Aeden..."
+              placeholder="Leave a sweet blessing for Thaddeus Jiam..."
             ></textarea>
           </div>
 
           <button type="submit" class="btn-gold full-width">
-            RSVP Now ✨
+            <i data-lucide="send" class="icon-sm"></i>
+            <span>RSVP Now</span>
           </button>
         </form>
 
         <div id="rsvp-success" class="rsvp-success hidden" role="status">
-          <div class="success-icon">🎉</div>
+          <div class="success-icon">
+            <i data-lucide="check-circle-2" class="icon-lg"></i>
+          </div>
           <h3>Thank You!</h3>
           <p id="rsvp-success-text">Your response has been saved.</p>
           <button id="rsvp-edit-btn" type="button" class="btn-outline">Update Response</button>
@@ -373,20 +398,20 @@
     </section>
 
     <footer class="invitation-footer">
-      <p>Made with 💙 for <strong>Reion Aeden</strong></p>
-      <p class="footer-date">October 24, 2026</p>
+      <p>With love and gratitude for <strong>Thaddeus Jiam &ldquo;chu-chu&rdquo; Mamaril</strong></p>
+      <p class="footer-date">January 27, 2027 &bull; Zamboanga City</p>
     </footer>
   </main>
 
   <!-- LIGHTBOX MODAL FOR MILESTONES -->
-  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Milestone Photo Viewer">
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Moment Viewer">
     <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close viewer">&times;</button>
-    <button id="lightbox-prev" class="lightbox-nav prev" type="button" aria-label="Previous month">&#8249;</button>
+    <button id="lightbox-prev" class="lightbox-nav prev" type="button" aria-label="Previous moment">&#8249;</button>
     <div class="lightbox-content">
       <div id="lightbox-media" class="lightbox-media"></div>
       <p id="lightbox-caption" class="lightbox-caption"></p>
     </div>
-    <button id="lightbox-next" class="lightbox-nav next" type="button" aria-label="Next month">&#8250;</button>
+    <button id="lightbox-next" class="lightbox-nav next" type="button" aria-label="Next moment">&#8250;</button>
   </div>
 
   <script src="script.js"></script>

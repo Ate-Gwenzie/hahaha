@@ -1,4 +1,12 @@
 (() => {
+  // Helper to render Lucide icons safely
+  function renderIcons() {
+    if (window.lucide && typeof window.lucide.createIcons === "function") {
+      window.lucide.createIcons();
+    }
+  }
+  renderIcons();
+
   // 1. LOADING SCREEN
   const loadingScreen = document.getElementById("loading-screen");
   const loaderBar = document.getElementById("loader-bar");
@@ -17,6 +25,7 @@
       setTimeout(() => {
         loadingScreen.classList.add("fade-out");
         envelopeCover.classList.remove("hidden");
+        renderIcons();
         setTimeout(() => loadingScreen.remove(), 650);
       }, 280);
     }
@@ -33,12 +42,13 @@
     setTimeout(() => {
       envelopeCover.classList.add("opening");
       invitationMain.classList.remove("hidden");
+      renderIcons();
       initScrollReveals();
       setTimeout(() => envelopeCover.classList.add("hidden"), 560);
     }, 850);
   });
 
-  // 3. SOFT MUSIC-BOX LULLABY (Web Audio API - zero external audio needed)
+  // 3. SOFT MUSIC-BOX LULLABY (Web Audio API)
   const musicToggle = document.getElementById("music-toggle");
   const musicLabel = musicToggle.querySelector(".music-label");
   let audioCtx = null;
@@ -46,10 +56,10 @@
   let isPlaying = false;
 
   const melody = [
-    523.25, 659.25, 783.99, 659.25, // C5 E5 G5 E5
-    587.33, 698.46, 880.00, 698.46, // D5 F5 A5 F5
-    523.25, 659.25, 783.99, 1046.50, // C5 E5 G5 C6
-    880.00, 783.99, 659.25, 523.25  // A5 G5 E5 C5
+    523.25, 659.25, 783.99, 659.25,
+    587.33, 698.46, 880.00, 698.46,
+    523.25, 659.25, 783.99, 1046.50,
+    880.00, 783.99, 659.25, 523.25
   ];
   let noteIndex = 0;
 
@@ -95,8 +105,8 @@
     }
   });
 
-  // 4. LIVE COUNTDOWN TIMER (Saturday, October 24, 2026 - 8:00 AM)
-  const targetDate = new Date("2026-10-24T08:00:00+08:00").getTime();
+  // 4. LIVE COUNTDOWN TIMER (January 27, 2027 - 10:00 AM)
+  const targetDate = new Date("2027-01-27T10:00:00+08:00").getTime();
   const daysEl = document.getElementById("days");
   const hoursEl = document.getElementById("hours");
   const minutesEl = document.getElementById("minutes");
@@ -127,20 +137,20 @@
   updateCountdown();
   setInterval(updateCountdown, 1000);
 
-  // 5. MONTHLY MILESTONES + INTERACTIVE LIGHTBOX
+  // 5. PRECIOUS MOMENTS + INTERACTIVE LIGHTBOX (Using Lucide Icons)
   const milestones = [
-    { month: "1 Month", emoji: "🍼", note: "Welcome to the world, little bear!" },
-    { month: "2 Months", emoji: "☁️", note: "Tiny smiles and dreamy naps" },
-    { month: "3 Months", emoji: "🧸", note: "Growing stronger every single day" },
-    { month: "4 Months", emoji: "🎈", note: "Big laughs and curious eyes" },
-    { month: "5 Months", emoji: "⭐", note: "Bright little star shining sweet" },
-    { month: "6 Months", emoji: "🍰", note: "Halfway to ONE!" },
-    { month: "7 Months", emoji: "🎵", note: "Giggles, babbles, and happy tunes" },
-    { month: "8 Months", emoji: "💙", note: "Loving cuddles and blue skies" },
-    { month: "9 Months", emoji: "🚀", note: "Little explorer on the move" },
-    { month: "10 Months", emoji: "✨", note: "Spreading joy everywhere" },
-    { month: "11 Months", emoji: "🎀", note: "Almost one whole year of love" },
-    { month: "12 Months", emoji: "🎂", note: "Happy 1st Birthday, Reion Aeden!" }
+    { month: "1 Month", icon: "baby", note: "Welcome to the world, Thaddeus Jiam!" },
+    { month: "2 Months", icon: "cloud", note: "Tiny smiles and dreamy naps" },
+    { month: "3 Months", icon: "heart", note: "Growing stronger every single day" },
+    { month: "4 Months", icon: "smile", note: "Big laughs and curious eyes" },
+    { month: "5 Months", icon: "star", note: "Bright little star shining sweet" },
+    { month: "6 Months", icon: "sun", note: "Halfway to a joyful year!" },
+    { month: "7 Months", icon: "music", note: "Giggles, babbles, and happy tunes" },
+    { month: "8 Months", icon: "sparkles", note: "Loving cuddles and blue skies" },
+    { month: "9 Months", icon: "compass", note: "Little explorer on the move" },
+    { month: "10 Months", icon: "award", note: "Spreading joy everywhere" },
+    { month: "11 Months", icon: "gift", note: "Almost one whole year of love" },
+    { month: "Christening", icon: "cross", note: "Blessed day for chu-chu!" }
   ];
 
   const milestonesGrid = document.getElementById("milestones-grid");
@@ -158,19 +168,21 @@
     card.className = "milestone-card";
     card.setAttribute("aria-label", `View ${item.month}`);
     card.innerHTML = `
-      <div class="milestone-circle">${item.emoji}</div>
+      <div class="milestone-circle"><i data-lucide="${item.icon}" class="milestone-icon"></i></div>
       <span class="milestone-month">${item.month}</span>
     `;
     card.addEventListener("click", () => openLightbox(index));
     milestonesGrid.appendChild(card);
   });
+  renderIcons();
 
   function openLightbox(index) {
     activeMilestone = index;
     const item = milestones[index];
-    lightboxMedia.textContent = item.emoji;
+    lightboxMedia.innerHTML = `<i data-lucide="${item.icon}" class="lightbox-icon"></i>`;
     lightboxCaption.textContent = `${item.month} — ${item.note}`;
     lightbox.classList.remove("hidden");
+    renderIcons();
   }
 
   function closeLightbox() {
@@ -245,8 +257,9 @@
     rsvpSuccess.classList.remove("hidden");
     rsvpSuccessText.textContent =
       attendance === "Attending"
-        ? `We can't wait to celebrate with you, ${name}! 💙`
-        : `Thank you for letting us know, ${name}. You'll be missed! 🤍`;
+        ? `We can't wait to celebrate with you, ${name}!`
+        : `Thank you for letting us know, ${name}. You'll be missed!`;
+    renderIcons();
   }
 
   rsvpForm.addEventListener("submit", async (e) => {
@@ -255,7 +268,6 @@
     const name = formData.get("name").toString().trim();
     const attendance = formData.get("attendance").toString();
 
-    // Submit to Netlify Forms when hosted on Netlify (silently falls back on local)
     try {
       await fetch("/", {
         method: "POST",
@@ -271,7 +283,7 @@
     if (attendance === "Attending") {
       launchConfetti(110);
     }
-    showToast("RSVP received! Thank you 💙");
+    showToast("RSVP received! Thank you.");
   });
 
   rsvpEditBtn.addEventListener("click", () => {
