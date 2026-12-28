@@ -157,19 +157,21 @@
   const lightboxNext = document.getElementById("lightbox-next");
   let activeMilestone = 0;
 
-  milestones.forEach((item, index) => {
-    const card = document.createElement("button");
-    card.type = "button";
-    card.className = "milestone-card";
-    card.setAttribute("aria-label", `View ${item.month}`);
-    card.innerHTML = `
-      <div class="milestone-circle"><i data-lucide="${item.icon}" class="milestone-icon"></i></div>
-      <span class="milestone-month">${item.month}</span>
-    `;
-    card.addEventListener("click", () => openLightbox(index));
-    milestonesGrid.appendChild(card);
-  });
-  renderIcons();
+  if (milestonesGrid) {
+    milestones.forEach((item, index) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "milestone-card";
+      card.setAttribute("aria-label", `View ${item.month}`);
+      card.innerHTML = `
+        <div class="milestone-circle"><i data-lucide="${item.icon}" class="milestone-icon"></i></div>
+        <span class="milestone-month">${item.month}</span>
+      `;
+      card.addEventListener("click", () => openLightbox(index));
+      milestonesGrid.appendChild(card);
+    });
+    renderIcons();
+  }
 
   function openLightbox(index) {
     activeMilestone = index;
